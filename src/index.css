@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-numeric: "Outfit", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+}
+
+.font-numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.gold-metallic-text {
+  color: transparent;
+  background: linear-gradient(135deg, #6b0f26 0%, #9a6b10 50%, #6b0f26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+html.dark .gold-metallic-text {
+  color: transparent;
+  background: linear-gradient(135deg, #f8e59e 0%, #d4af37 48%, #b8860b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.gold-metallic-bg {
+  background: linear-gradient(135deg, #f3d36b 0%, #d4af37 55%, #b8860b 100%);
+}
+
+.bordo-cta-bg {
+  background: linear-gradient(135deg, #8e1734 0%, #6b0f26 100%);
+}
+
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(107, 15, 38, 0.12);
+  box-shadow: 0 12px 32px -18px rgba(36, 6, 13, 0.14);
+}
+
+html.dark .surface-card {
+  box-shadow: none;
+  background-color: #16060b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.surface-card-featured {
+  background: linear-gradient(180deg, #fff9f7 0%, #ffffff 100%);
+  border: 1px solid rgba(107, 15, 38, 0.35);
+  box-shadow: 0 16px 36px -18px rgba(107, 15, 38, 0.2), 0 0 0 1px rgba(184, 134, 11, 0.22);
+}
+
+html.dark .surface-card-featured {
+  background: linear-gradient(180deg, #220911 0%, #140409 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.2);
+}
+
+@keyframes whatsapp-shine-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(0%) skewX(-22deg);
+  }
+  4% {
+    opacity: 0.9;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  24% {
+    opacity: 0;
+    transform: translateX(350%) skewX(-22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(350%) skewX(-22deg);
+  }
+}
+
+.whatsapp-shine-effect {
+  animation: 5s cubic-bezier(0.22, 1, 0.36, 1) infinite whatsapp-shine-sweep;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .whatsapp-shine-effect {
+    opacity: 0;
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

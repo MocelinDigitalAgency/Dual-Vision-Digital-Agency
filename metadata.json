@@ -1,0 +1,6 @@
+{
+  "name": "Dual Vision Digital Agency",
+  "description": "Sites exclusivos, branding premium e posicionamento digital para empresas de Porto Alegre e Região.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
